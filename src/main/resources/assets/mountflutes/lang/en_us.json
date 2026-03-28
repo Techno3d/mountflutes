@@ -1,0 +1,13 @@
+{
+  "itemGroup.mountflutes": "Example Mod Tab",
+  "block.mountflutes.example_block": "Example Block",
+  "item.mountflutes.example_item": "Example Item",
+
+  "mountflutes.configuration.title": "Mount Flutes Configs",
+  "mountflutes.configuration.section.mountflutes.common.toml": "Mount Flutes Configs",
+  "mountflutes.configuration.section.mountflutes.common.toml.title": "Mount Flutes Configs",
+  "mountflutes.configuration.items": "Item List",
+  "mountflutes.configuration.logDirtBlock": "Log Dirt Block",
+  "mountflutes.configuration.magicNumberIntroduction": "Magic Number Text",
+  "mountflutes.configuration.magicNumber": "Magic Number"
+}
