@@ -1,7 +1,7 @@
 {
-  "itemGroup.mountflutes": "Example Mod Tab",
-  "block.mountflutes.example_block": "Example Block",
-  "item.mountflutes.example_item": "Example Item",
+  "item.mountflutes.horse_flute": "Horse Flute",
+  "tooltip.mountflutes.horseflute_registered.tooltip": "Can be used to summon or unsummon a horse. Current Owner: ",
+  "tooltip.mountflutes.horseflute_unregistered.tooltip": "Can be used to summon or unsummon a horse. Right click to register.",
 
   "mountflutes.configuration.title": "Mount Flutes Configs",
   "mountflutes.configuration.section.mountflutes.common.toml": "Mount Flutes Configs",
