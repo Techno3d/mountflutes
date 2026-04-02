@@ -3,25 +3,25 @@ package com.github.techno3d.mountflutes.flutes;
 import java.util.List;
 import java.util.UUID;
 
-import com.github.techno3d.mountflutes.MountFlutes;
 import com.github.techno3d.mountflutes.flutes.ComponentTypes.FluteStatus;
 import com.github.techno3d.mountflutes.particles.ModParticles;
+import com.github.techno3d.mountflutes.sounds.ModSounds;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ItemParticleOption;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.EnderpearlItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -36,6 +36,7 @@ public abstract class AbstractFluteItem<T extends LivingEntity> extends Item {
     public abstract T summonEntity(Level level);
     public abstract String unLinkedTooltip();
     public abstract String linkedTooltip();
+    public abstract Holder<SoundEvent> soundToPlay();
     public abstract boolean canlink(ItemStack stack, Player player, Entity entity);
     
     @Override
@@ -74,7 +75,9 @@ public abstract class AbstractFluteItem<T extends LivingEntity> extends Item {
                 // ((ServerLevel) level).sendParticles(new ItemParticleOption(ParticleTypes.ITEM, stack), livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), 1, 0, 0, 0, 1);
                 level.addFreshEntity(livingEntity);
             }
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), soundToPlay(), SoundSource.PLAYERS, 1, 1);
         }
+        player.getCooldowns().addCooldown(this, 20);
         return InteractionResultHolder.success(stack);
     }
 

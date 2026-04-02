@@ -1,10 +1,14 @@
 package com.github.techno3d.mountflutes.flutes;
 
 import com.github.techno3d.mountflutes.MountFlutes;
+import com.github.techno3d.mountflutes.sounds.ModSounds;
 
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.horse.Donkey;
 import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.animal.horse.Mule;
@@ -23,7 +27,10 @@ public class ModItems {
     // ));
 
     public static final DeferredItem<Item> HorseFlute = ITEMS.register("horse_flute", () -> new AbstractFluteItem<Horse>(
-        new Item.Properties().stacksTo(1).component(ComponentTypes.FLUTE_STATUS.value(), new ComponentTypes.FluteStatus("", "", true))
+        new Item.Properties()
+            .stacksTo(1)
+            .component(ComponentTypes.FLUTE_STATUS.value(), new ComponentTypes.FluteStatus("", "", true))
+            // .component(ItemCooldowns, null)
     ) {
         @Override
         public Horse summonEntity(Level level) {
@@ -47,6 +54,11 @@ public class ModItems {
                 && ((Horse)entity).getOwnerUUID() != null 
                 && ((Horse)entity).getOwnerUUID().equals(player.getUUID());
         }
+
+        @Override
+        public Holder<SoundEvent> soundToPlay() {
+            return ModSounds.FLUTE_SOUND;
+        }
         
     });
 
@@ -66,6 +78,11 @@ public class ModItems {
         @Override
         public String linkedTooltip() {
             return "tooltip.mountflutes.donkeyflute_linked.tooltip";
+        }
+
+        @Override
+        public Holder<SoundEvent> soundToPlay() {
+            return ModSounds.FLUTE_SOUND;
         }
 
         @Override
@@ -94,6 +111,11 @@ public class ModItems {
         @Override
         public String linkedTooltip() {
             return "tooltip.mountflutes.muleflute_linked.tooltip";
+        }
+
+        @Override
+        public Holder<SoundEvent> soundToPlay() {
+            return ModSounds.FLUTE_SOUND;
         }
 
         @Override

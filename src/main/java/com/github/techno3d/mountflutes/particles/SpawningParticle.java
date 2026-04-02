@@ -11,7 +11,7 @@ public class SpawningParticle extends TextureSheetParticle {
             double zSpeed) {
         super(level, x, y, z, 0, 0, 0);
         this.sprites = spriteSet;
-        this.lifetime = 10;
+        this.lifetime = 20;
         this.hasPhysics = false;
         this.xd = 0;
         this.yd = 0;

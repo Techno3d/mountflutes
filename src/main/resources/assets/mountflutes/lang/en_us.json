@@ -1,4 +1,5 @@
 {
+  "mountflute.playing_flute": "Playing a flute",
   "item.mountflutes.horse_flute": "Horse Flute",
   "tooltip.mountflutes.horseflute_registered.tooltip": "Can be used to summon or unsummon a horse. Current Owner: ",
   "tooltip.mountflutes.horseflute_unregistered.tooltip": "Can be used to summon or unsummon a horse. Right click to link.",
