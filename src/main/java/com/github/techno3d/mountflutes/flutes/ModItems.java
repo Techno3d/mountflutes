@@ -2,10 +2,15 @@ package com.github.techno3d.mountflutes.flutes;
 
 import com.github.techno3d.mountflutes.MountFlutes;
 
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.horse.Donkey;
 import net.minecraft.world.entity.animal.horse.Horse;
+import net.minecraft.world.entity.animal.horse.Mule;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -33,6 +38,70 @@ public class ModItems {
         @Override
         public String linkedTooltip() {
             return "tooltip.mountflutes.horseflute_registered.tooltip";
+        }
+
+        @Override
+        public boolean canlink(ItemStack stack, Player player, Entity entity) {
+            return entity.getType().equals(EntityType.HORSE)
+                && stack.get(ComponentTypes.FLUTE_STATUS).playerUUID().isEmpty()
+                && ((Horse)entity).getOwnerUUID() != null 
+                && ((Horse)entity).getOwnerUUID().equals(player.getUUID());
+        }
+        
+    });
+
+    public static final DeferredItem<Item> DonkeyFlute = ITEMS.register("donkey_flute", () -> new AbstractFluteItem<Donkey>(
+        new Item.Properties().stacksTo(1).component(ComponentTypes.FLUTE_STATUS.value(), new ComponentTypes.FluteStatus("", "", true))
+    ) {
+        @Override
+        public Donkey summonEntity(Level level) {
+            return new Donkey(EntityType.DONKEY, level);
+        }
+
+        @Override
+        public String unLinkedTooltip() {
+            return "tooltip.mountflutes.donkeyflute_unlinked.tooltip";
+        }
+
+        @Override
+        public String linkedTooltip() {
+            return "tooltip.mountflutes.donkeyflute_linked.tooltip";
+        }
+
+        @Override
+        public boolean canlink(ItemStack stack, Player player, Entity entity) {
+            return entity.getType().equals(EntityType.DONKEY)
+                && stack.get(ComponentTypes.FLUTE_STATUS).playerUUID().isEmpty()
+                && ((Donkey)entity).getOwnerUUID() != null 
+                && ((Donkey)entity).getOwnerUUID().equals(player.getUUID());
+        }
+        
+    });
+
+    public static final DeferredItem<Item> MuleFlute = ITEMS.register("mule_flute", () -> new AbstractFluteItem<Mule>(
+        new Item.Properties().stacksTo(1).component(ComponentTypes.FLUTE_STATUS.value(), new ComponentTypes.FluteStatus("", "", true))
+    ) {
+        @Override
+        public Mule summonEntity(Level level) {
+            return new Mule(EntityType.MULE, level);
+        }
+
+        @Override
+        public String unLinkedTooltip() {
+            return "tooltip.mountflutes.muleflute_unlinked.tooltip";
+        }
+
+        @Override
+        public String linkedTooltip() {
+            return "tooltip.mountflutes.muleflute_linked.tooltip";
+        }
+
+        @Override
+        public boolean canlink(ItemStack stack, Player player, Entity entity) {
+            return entity.getType().equals(EntityType.MULE)
+                && stack.get(ComponentTypes.FLUTE_STATUS).playerUUID().isEmpty()
+                && ((Mule)entity).getOwnerUUID() != null 
+                && ((Mule)entity).getOwnerUUID().equals(player.getUUID());
         }
         
     });

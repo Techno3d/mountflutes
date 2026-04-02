@@ -5,8 +5,13 @@ import java.util.UUID;
 
 import com.github.techno3d.mountflutes.MountFlutes;
 import com.github.techno3d.mountflutes.flutes.ComponentTypes.FluteStatus;
+import com.github.techno3d.mountflutes.particles.ModParticles;
 
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -31,6 +36,7 @@ public abstract class AbstractFluteItem<T extends LivingEntity> extends Item {
     public abstract T summonEntity(Level level);
     public abstract String unLinkedTooltip();
     public abstract String linkedTooltip();
+    public abstract boolean canlink(ItemStack stack, Player player, Entity entity);
     
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
@@ -53,16 +59,20 @@ public abstract class AbstractFluteItem<T extends LivingEntity> extends Item {
                 }
                 stack.set(DataComponents.ENTITY_DATA, CustomData.of(originalNBT));
                 stack.set(ComponentTypes.FLUTE_STATUS, new FluteStatus(status.mobUUID(), status.playerUUID(), false));
+                ((ServerLevel) level).sendParticles(ModParticles.SUMMONING_PARTICLES.get(), livingEntity.getX(), livingEntity.getY()+0.25, livingEntity.getZ(), 1, 0, 0, 0, 0);
+                ((ServerLevel) level).sendParticles(ParticleTypes.POOF, livingEntity.getX(), livingEntity.getY()+1, livingEntity.getZ(), 1, 0, 0, 0, 0);
                 livingEntity.remove(RemovalReason.DISCARDED);
             } else {
                 // Summon if non existent
                 CustomData nbt = stack.get(DataComponents.ENTITY_DATA);
-                T horse = summonEntity(level);
-                horse.load(nbt.copyTag());
+                T livingEntity = summonEntity(level);
+                livingEntity.load(nbt.copyTag());
                 stack.set(DataComponents.ENTITY_DATA, null);
                 stack.set(ComponentTypes.FLUTE_STATUS, new FluteStatus(status.mobUUID(), status.playerUUID(), true));
-                horse.setPos(player.getPosition(0));
-                level.addFreshEntity(horse);
+                livingEntity.setPos(player.getX() + Math.cos(Math.toRadians(player.yHeadRot) + Math.PI/2.0), player.getY(), player.getZ() + Math.sin(Math.toRadians(player.yHeadRot) + Math.PI/2.0));
+                ((ServerLevel) level).sendParticles(ModParticles.SUMMONING_PARTICLES.get(), livingEntity.getX(), livingEntity.getY()+0.25, livingEntity.getZ(), 1, 0, 0, 0, 0);
+                // ((ServerLevel) level).sendParticles(new ItemParticleOption(ParticleTypes.ITEM, stack), livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), 1, 0, 0, 0, 1);
+                level.addFreshEntity(livingEntity);
             }
         }
         return InteractionResultHolder.success(stack);

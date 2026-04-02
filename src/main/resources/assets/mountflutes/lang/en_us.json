@@ -1,7 +1,13 @@
 {
   "item.mountflutes.horse_flute": "Horse Flute",
   "tooltip.mountflutes.horseflute_registered.tooltip": "Can be used to summon or unsummon a horse. Current Owner: ",
-  "tooltip.mountflutes.horseflute_unregistered.tooltip": "Can be used to summon or unsummon a horse. Right click to register.",
+  "tooltip.mountflutes.horseflute_unregistered.tooltip": "Can be used to summon or unsummon a horse. Right click to link.",
+  "item.mountflutes.donkey_flute": "Donkey Flute",
+  "tooltip.mountflutes.donkeyflute_linked.tooltip": "Can be used to summon or unsummon a donkey. Current Owner: ",
+  "tooltip.mountflutes.donkeyflute_unlinked.tooltip": "Can be used to summon or unsummon a donkey. Right click to link.",
+  "item.mountflutes.mule_flute": "Mule Flute",
+  "tooltip.mountflutes.muleflute_linked.tooltip": "Can be used to summon or unsummon a mule. Current Owner: ",
+  "tooltip.mountflutes.muleflute_unlinked.tooltip": "Can be used to summon or unsummon a mule. Right click to link.",
 
   "mountflutes.configuration.title": "Mount Flutes Configs",
   "mountflutes.configuration.section.mountflutes.common.toml": "Mount Flutes Configs",

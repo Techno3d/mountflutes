@@ -2,9 +2,12 @@ package com.github.techno3d.mountflutes;
 
 import org.slf4j.Logger;
 
+import com.github.techno3d.mountflutes.flutes.AbstractFluteItem;
 import com.github.techno3d.mountflutes.flutes.ComponentTypes;
-import com.github.techno3d.mountflutes.flutes.HorseFluteItem;
 import com.github.techno3d.mountflutes.flutes.ModItems;
+import com.github.techno3d.mountflutes.particles.ModParticles;
+import com.github.techno3d.mountflutes.particles.SpawningParticleProvider;
+import com.github.techno3d.mountflutes.sounds.ModSounds;
 import com.mojang.logging.LogUtils;
 
 import net.minecraft.core.component.DataComponentType;
@@ -14,6 +17,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -34,6 +39,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract;
@@ -77,7 +83,9 @@ public class MountFlutes {
 
         // Registering my items
         ModItems.register(modEventBus);
+        ModParticles.register(modEventBus);
         ComponentTypes.register(modEventBus);
+        ModSounds.register(modEventBus);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
@@ -86,20 +94,14 @@ public class MountFlutes {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.HorseFlute);
+            event.accept(ModItems.DonkeyFlute);
+            event.accept(ModItems.MuleFlute);
         }
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
         // Some common setup code
         LOGGER.info("HELLO FROM COMMON SETUP");
-
-        if (Config.LOG_DIRT_BLOCK.getAsBoolean()) {
-            LOGGER.info("DIRT BLOCK >> {}", BuiltInRegistries.BLOCK.getKey(Blocks.DIRT));
-        }
-
-        LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());
-
-        Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
     }
 
     @SubscribeEvent
@@ -107,17 +109,14 @@ public class MountFlutes {
         Entity entity = context.getTarget();
         ItemStack currentItem = context.getItemStack();
         if(!entity.level().isClientSide() 
-            && entity.getType().equals(EntityType.HORSE) 
-            && currentItem.getItem() == ModItems.HorseFlute.get()
-            && currentItem.get(ComponentTypes.FLUTE_STATUS).playerUUID().isEmpty()
-            && ((Horse)entity).getOwnerUUID() != null && ((Horse)entity).getOwnerUUID().equals(context.getEntity().getUUID())
+            && currentItem.getItem() instanceof AbstractFluteItem
+            && ((AbstractFluteItem<?>)currentItem.getItem()).canlink(currentItem, context.getEntity(), entity)
         ) {
             LOGGER.info("Stored a horse");
             currentItem.set(ComponentTypes.FLUTE_STATUS, new ComponentTypes.FluteStatus(
                 entity.getStringUUID(),
                 context.getEntity().getStringUUID(),
                 true));
-            // currentItem.set(DataComponents.ENTITY_DATA, ((Horse)entity).getData(DataComponents.ENTITY_DATA));
         }
     }
 }
