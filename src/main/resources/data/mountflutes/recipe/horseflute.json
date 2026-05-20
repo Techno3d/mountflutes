@@ -1,0 +1,27 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "equipment",
+    "pattern": [
+        "  C",
+        "S/H",
+        "/  "
+    ],
+    "key": {
+        "C": {
+            "item": "minecraft:golden_carrot"
+        },
+        "S": {
+            "item": "minecraft:saddle"
+        },
+        "/": {
+            "item": "minecraft:stick"
+        },
+        "H": {
+            "item": "minecraft:hay_block"
+        }
+    },
+    "result": {
+        "id": "mountflutes:horse_flute",
+        "count": 1
+    }
+}

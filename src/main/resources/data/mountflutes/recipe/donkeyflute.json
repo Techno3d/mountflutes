@@ -1,0 +1,27 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "equipment",
+    "pattern": [
+        "S C",
+        "H/H",
+        "/  "
+    ],
+    "key": {
+        "C": {
+            "item": "minecraft:golden_carrot"
+        },
+        "S": {
+            "item": "minecraft:saddle"
+        },
+        "/": {
+            "item": "minecraft:stick"
+        },
+        "H": {
+            "item": "minecraft:chest"
+        }
+    },
+    "result": {
+        "id": "mountflutes:donkey_flute",
+        "count": 1
+    }
+}

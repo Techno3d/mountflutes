@@ -1,0 +1,13 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+        {
+            "item": "mountflutes:horse_flute"
+        }
+    ],
+    "result": {
+        "count": 1,
+        "id": "mountflutes:horse_flute"
+    }
+}
